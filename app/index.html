@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>ShadowLine</title>
+<style>
+  :root {
+    --bg: #0b0e14; --panel: #131720; --panel2: #1a1f2b; --border: #262c3a;
+    --text: #e6e9f0; --muted: #8b93a7; --accent: #4fd1c5; --amber: #f5a623;
+    --red: #ef4a5f; --green: #3ecf6e; --purple: #9d7bff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.5 "Segoe UI", system-ui, sans-serif; }
+  header { padding: 18px 28px; border-bottom: 1px solid var(--border); display: flex; align-items: center; gap: 18px; }
+  header h1 { font-size: 20px; margin: 0; letter-spacing: 0.5px; }
+  header .tag { color: var(--muted); font-size: 12px; }
+  nav { display: flex; gap: 6px; margin-left: auto; }
+  nav button { background: var(--panel2); color: var(--muted); border: 1px solid var(--border); padding: 8px 16px;
+    border-radius: 6px; cursor: pointer; font-size: 13px; }
+  nav button.active { background: var(--accent); color: #04201d; border-color: var(--accent); font-weight: 600; }
+  main { padding: 24px 28px 60px; max-width: 1200px; margin: 0 auto; }
+  .view { display: none; }
+  .view.active { display: block; }
+  .row { display: flex; gap: 16px; flex-wrap: wrap; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; flex: 1; min-width: 220px; }
+  .card h3 { margin: 0 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.6px; color: var(--muted); }
+  .stat { font-size: 30px; font-weight: 700; }
+  .stat.small { font-size: 20px; }
+  .stat-sub { color: var(--muted); font-size: 12px; margin-top: 4px; }
+  .section { margin-top: 24px; }
+  .section h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+  .alert-card { border-left: 4px solid var(--muted); }
+  .alert-card.high { border-left-color: var(--red); }
+  .alert-card.mid { border-left-color: var(--amber); }
+  .alert-card.low { border-left-color: var(--green); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--border); }
+  th { color: var(--muted); font-weight: 500; font-size: 12px; text-transform: uppercase; }
+  .note { color: var(--muted); font-size: 12.5px; margin-top: 10px; line-height: 1.6; }
+  .pill { display: inline-block; padding: 2px 9px; border-radius: 20px; font-size: 11px; font-weight: 600; }
+  .pill.rich { background: rgba(62,207,110,0.15); color: var(--green); }
+  .pill.poor { background: rgba(239,74,95,0.15); color: var(--red); }
+  svg text { fill: var(--muted); font-size: 10px; }
+  .legend { display: flex; gap: 16px; font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+  .conf-grid { display: grid; grid-template-columns: repeat(20, 1fr); gap: 3px; }
+  .conf-cell { aspect-ratio: 1; border-radius: 3px; cursor: default; position: relative; }
+  .conf-cell:hover::after { content: attr(data-tip); position: absolute; bottom: 120%; left: 50%; transform: translateX(-50%);
+    background: #000; color: #fff; padding: 6px 8px; border-radius: 4px; font-size: 11px; white-space: nowrap; z-index: 10; }
+  img.plot { max-width: 100%; border-radius: 8px; border: 1px solid var(--border); }
+  .callout { background: var(--panel2); border: 1px solid var(--accent); border-radius: 8px; padding: 12px 16px; margin-top: 12px; }
+  footer { text-align: center; color: var(--muted); font-size: 12px; padding: 20px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>SHADOWLINE</h1>
+  <span class="tag">digital twin control room - prototype demo</span>
+  <nav>
+    <button data-view="supervisor" class="active">Supervisor</button>
+    <button data-view="manager">Plant Manager</button>
+    <button data-view="leadership">Leadership</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- SUPERVISOR -->
+  <section id="view-supervisor" class="view active">
+    <div class="row" id="sup-alert-cards"></div>
+
+    <div class="section">
+      <h2>Forecast confidence over time - stations near the S24 drift</h2>
+      <div class="card"><div id="sup-chart"></div>
+        <p class="note">This is the twin's raw, re-computed-from-scratch forecast at each 15-30 minute snapshot, on one
+        real synthetic run. It is genuinely noisy: a stochastic line with finite buffers produces plenty of ordinary
+        starve/block risk that has nothing to do with the S24 drift, and a single snapshot can swing with the sample of
+        Monte Carlo rollouts drawn. <strong>This is exactly the validation problem the brief names</strong> - a
+        supervisor eyeballing one curve could easily mistake noise for a false alarm, or a false alarm for noise. It is
+        why section "Leadership &rarr; Validation" backs this with an aggregate precision/recall/calibration measurement
+        over the whole run instead of asking anyone to trust a single time series.</p>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Confidence map - where the twin can and can't see</h2>
+      <div class="card">
+        <div class="conf-grid" id="conf-grid"></div>
+        <div class="legend">
+          <span><span class="dot" style="background:var(--green)"></span> high confidence (rich sensing)</span>
+          <span><span class="dot" style="background:var(--red)"></span> low confidence (manual checklist only)</span>
+        </div>
+        <div class="callout" id="sensor-rec"></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <h2>Containment - who was built like this</h2>
+      <div class="card">
+        <p id="containment-summary"></p>
+        <table id="containment-table"><thead><tr><th>Unit</th><th>Last known station</th><th>Last seen (s)</th></tr></thead><tbody></tbody></table>
+        <p class="note">Computed from observed_events.csv alone: every unit's station-and-timestamp trail is available
+        regardless of sensor tier, so containment works line-wide even where cycle-time detail does not.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PLANT MANAGER -->
+  <section id="view-manager" class="view">
+    <div class="row">
+      <div class="card"><h3>Run backtested</h3><div class="stat" id="mgr-duration"></div><div class="stat-sub">simulated hours</div></div>
+      <div class="card"><h3>Snapshots evaluated</h3><div class="stat" id="mgr-timepoints"></div><div class="stat-sub">every 15 simulated minutes</div></div>
+      <div class="card"><h3>Alert threshold</h3><div class="stat" id="mgr-threshold"></div><div class="stat-sub">confidence to raise an alert</div></div>
+    </div>
+    <div class="section">
+      <h2>Alert recurrence by station</h2>
+      <div class="card"><div id="mgr-station-chart"></div>
+        <p class="note">Which stations raised an alert most often over the run - the plant manager's "where does the
+        constraint actually live" view, aggregated over weeks in a real deployment rather than one shift.</p>
+      </div>
+    </div>
+    <div class="section">
+      <h2>Alert recurrence by phase</h2>
+      <div class="card"><div id="mgr-phase-chart"></div></div>
+    </div>
+  </section>
+
+  <!-- LEADERSHIP -->
+  <section id="view-leadership" class="view">
+    <div class="section">
+      <h2>Validation - is this trustworthy</h2>
+      <div class="row" id="lead-metrics"></div>
+    </div>
+    <div class="section">
+      <h2>Calibration - when the twin says X%, does X% happen</h2>
+      <div class="card"><img class="plot" src="../data/run_001/calibration_plot.png" alt="Calibration plot"></div>
+    </div>
+    <div class="section">
+      <h2>Illustrative ROI</h2>
+      <div class="card">
+        <div class="stat" id="lead-roi"></div>
+        <p class="note" id="lead-roi-note"></p>
+        <table id="lead-assumptions"><tbody></tbody></table>
+      </div>
+    </div>
+  </section>
+
+</main>
+<footer>ShadowLine - Team Meta, IIT Bombay - Accenture Innovation Challenge 2026, Round 2 prototype</footer>
+
+<script>
+const fmtPct = x => x == null ? '-' : Math.round(x * 100) + '%';
+const fmtMin = x => x == null ? '-' : x.toFixed(1) + ' min';
+
+function riskClass(c) { return c >= 0.7 ? 'high' : c >= 0.4 ? 'mid' : 'low'; }
+
+function lineChart(container, series, xValues, colors, height = 220) {
+  const width = container.clientWidth || 760;
+  const pad = 34;
+  const maxX = Math.max(...xValues), minX = Math.min(...xValues);
+  const x = v => pad + (v - minX) / (maxX - minX) * (width - pad * 2);
+  const y = v => height - pad - v * (height - pad * 2);
+  let svg = `<svg width="100%" height="${height}" viewBox="0 0 ${width} ${height}">`;
+  // gridlines
+  for (let g = 0; g <= 1; g += 0.25) {
+    svg += `<line x1="${pad}" y1="${y(g)}" x2="${width-pad}" y2="${y(g)}" stroke="#262c3a" stroke-width="1"/>`;
+    svg += `<text x="4" y="${y(g)+3}">${Math.round(g*100)}%</text>`;
+  }
+  // drift window shading (120-150 min)
+  const dx1 = x(120), dx2 = x(150);
+  svg += `<rect x="${dx1}" y="${pad-20}" width="${dx2-dx1}" height="${height-pad*2+20}" fill="#f5a623" opacity="0.08"/>`;
+  svg += `<text x="${dx1+4}" y="${pad-6}" fill="#f5a623">S24 drift ramp</text>`;
+  Object.keys(series).forEach((key, i) => {
+    const pts = series[key].map((v, idx) => `${x(xValues[idx])},${v == null ? y(0) : y(v)}`).join(' ');
+    svg += `<polyline points="${pts}" fill="none" stroke="${colors[i]}" stroke-width="2"/>`;
+    series[key].forEach((v, idx) => { if (v != null) svg += `<circle cx="${x(xValues[idx])}" cy="${y(v)}" r="2.5" fill="${colors[i]}"/>`; });
+  });
+  for (let i = 0; i < xValues.length; i += 2) svg += `<text x="${x(xValues[i])}" y="${height-8}" text-anchor="middle">${xValues[i]}m</text>`;
+  svg += `</svg>`;
+  container.innerHTML = svg;
+  const legend = document.createElement('div');
+  legend.className = 'legend';
+  legend.innerHTML = Object.keys(series).map((k, i) => `<span><span class="dot" style="background:${colors[i]}"></span>${k}</span>`).join('');
+  container.appendChild(legend);
+}
+
+function barChart(container, labels, values, color, height = 160) {
+  const width = container.clientWidth || 760;
+  const pad = 30;
+  const maxV = Math.max(1, ...values);
+  const bw = (width - pad * 2) / values.length;
+  let svg = `<svg width="100%" height="${height}" viewBox="0 0 ${width} ${height}">`;
+  values.forEach((v, i) => {
+    const h = (v / maxV) * (height - pad * 2);
+    const bx = pad + i * bw;
+    svg += `<rect x="${bx+1}" y="${height-pad-h}" width="${Math.max(1,bw-2)}" height="${h}" fill="${color}"/>`;
+    if (values.length <= 15 || i % 3 === 0)
+      svg += `<text x="${bx+bw/2}" y="${height-pad+12}" text-anchor="middle">${labels[i]}</text>`;
+  });
+  svg += `<text x="4" y="${pad}">${maxV}</text>`;
+  svg += `</svg>`;
+  container.innerHTML = svg;
+}
+
+fetch('demo_data.json').then(r => r.json()).then(d => {
+  // ---- SUPERVISOR ----
+  const tl = d.supervisor.timeline;
+  // "now" for the headline cards: the snapshot right as the S24 drift ramp completes, the
+  // moment the mechanism this demo exists to show is most active (not just whichever snapshot
+  // happens to be temporally last, which can land on an uninformative quiet moment).
+  const now = tl.find(p => p.t_minutes === 150) || tl[tl.length - 1];
+  const stations = [17, 24, 25];
+  const labels = { 17: 'S17 paint booth', 24: 'S24 weld (drift source)', 25: 'S25' };
+  const cardsHtml = stations.map(sid => {
+    const conf = now[`s${sid}_starve_confidence`];
+    const eta = now[`s${sid}_starve_eta_minutes`];
+    return `<div class="card alert-card ${riskClass(conf ?? 0)}">
+      <h3>${labels[sid]} - starve risk</h3>
+      <div class="stat">${fmtPct(conf)}</div>
+      <div class="stat-sub">ETA ${fmtMin(eta)} · as of t=${now.t_minutes} min</div>
+    </div>`;
+  }).join('');
+  document.getElementById('sup-alert-cards').innerHTML = cardsHtml;
+
+  const xValues = tl.map(p => p.t_minutes);
+  const series = {};
+  stations.forEach(sid => { series[labels[sid]] = tl.map(p => p[`s${sid}_starve_confidence`]); });
+  lineChart(document.getElementById('sup-chart'), series, xValues, ['#4fd1c5', '#ef4a5f', '#9d7bff']);
+
+  const cmap = d.supervisor.confidence_map;
+  document.getElementById('conf-grid').innerHTML = cmap.map(s => {
+    const g = Math.round(s.confidence * 255);
+    const col = `rgb(${255-g},${g},${Math.min(g,120)})`;
+    return `<div class="conf-cell" style="background:${col}" data-tip="S${s.station_id} (${s.phase}): ${Math.round(s.confidence*100)}% - ${s.why}"></div>`;
+  }).join('');
+  const rec = d.supervisor.sensor_recommendation;
+  document.getElementById('sensor-rec').innerHTML = rec ?
+    `<strong>Next best sensor:</strong> station ${rec.station_id} - local confidence ${fmtPct(rec.current_confidence)} &rarr; ${fmtPct(rec.projected_confidence)},
+     whole-line confidence ${fmtPct(rec.current_whole_line_confidence)} &rarr; ${fmtPct(rec.projected_whole_line_confidence)}
+     (+${(rec.whole_line_gain*100).toFixed(1)} pts). Computed by simulating each candidate upgrade and comparing the resulting line-wide mean.` : '';
+
+  const ce = d.supervisor.containment_example;
+  document.getElementById('containment-summary').innerHTML =
+    `Station ${ce.station_id} ran under the flagged drift window [${ce.window_start_s}s, ${ce.window_end_s}s].
+     <strong>${ce.affected_count} units</strong> were built during that window. As of t=${ce.now_s}s:
+     <strong>${ce.shipped_count}</strong> have already passed the final station, <strong>${ce.in_plant.length}</strong> are still traceable inside the plant.`;
+  document.querySelector('#containment-table tbody').innerHTML = ce.in_plant.map(u =>
+    `<tr><td>${u.unit_id}</td><td>S${u.last_known_station_id}</td><td>${u.last_seen_s.toFixed(0)}</td></tr>`).join('');
+
+  // ---- MANAGER ----
+  document.getElementById('mgr-duration').textContent = d.manager.run_duration_hours;
+  document.getElementById('mgr-timepoints').textContent = d.manager.total_timepoints_backtested;
+  document.getElementById('mgr-threshold').textContent = fmtPct(d.manager.alert_threshold);
+  const abs = d.manager.alerts_by_station;
+  barChart(document.getElementById('mgr-station-chart'), abs.map(s => s.station_id), abs.map(s => s.alert_count), '#4fd1c5', 180);
+  const abp = d.manager.alerts_by_phase;
+  barChart(document.getElementById('mgr-phase-chart'), abp.map(s => s.phase), abp.map(s => s.alert_count), '#9d7bff', 140);
+
+  // ---- LEADERSHIP ----
+  const m = d.leadership.validation_metrics;
+  const tiles = [
+    ['Precision', fmtPct(m.precision), `at confidence ≥ ${fmtPct(m.alert_threshold)}`],
+    ['Recall', fmtPct(m.recall), 'of real disruptions caught'],
+    ['False-alarm rate', fmtPct(m.false_alarm_rate), 'of non-events wrongly flagged'],
+    ['Median lead time', fmtMin(m.median_lead_time_minutes_true_positives), 'on true positives'],
+    ['Brier score', m.brier_score.toFixed(3), 'lower is better (0.25 = uninformative)'],
+  ];
+  document.getElementById('lead-metrics').innerHTML = tiles.map(([label, val, sub]) =>
+    `<div class="card"><h3>${label}</h3><div class="stat small">${val}</div><div class="stat-sub">${sub}</div></div>`).join('');
+
+  const roi = d.leadership;
+  document.getElementById('lead-roi').textContent = '₹' + (roi.illustrative_avoided_downtime_value_inr / 1e5).toFixed(1) + ' lakh';
+  document.getElementById('lead-roi-note').textContent = roi.illustrative_avoided_downtime_value_note;
+  const a = roi.roi_assumptions;
+  document.querySelector('#lead-assumptions tbody').innerHTML = Object.entries(a).map(([k, v]) =>
+    `<tr><td>${k.replaceAll('_',' ')}</td><td>${v}</td></tr>`).join('');
+});
+
+function showView(name) {
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.view === name));
+  document.querySelectorAll('.view').forEach(v => v.classList.toggle('active', v.id === 'view-' + name));
+}
+document.querySelectorAll('nav button').forEach(btn => btn.addEventListener('click', () => showView(btn.dataset.view)));
+if (['supervisor', 'manager', 'leadership'].includes(location.hash.slice(1))) showView(location.hash.slice(1));
+</script>
+</body>
+</html>

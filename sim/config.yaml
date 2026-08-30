@@ -1,0 +1,84 @@
+# ShadowLine synthetic line configuration.
+#
+# 40 stations is a scoping choice matching the Round 2 brief's reference
+# parameters (30-50 stations); the architecture (topology.py/engine.py) does
+# not hardcode a station count anywhere, so this is adjustable.
+
+line:
+  n_stations: 40
+  takt_baseline_s: 60.0
+  phases:
+    body:
+      range: [1, 16]
+    paint:
+      range: [17, 26]
+    final_assembly:
+      range: [27, 40]
+
+buffers:
+  # tuned so ordinary cycle-time noise (cv 0.08) mostly gets absorbed without
+  # tripping starve/block, so a persistent drift shows up as a distinguishable
+  # sustained trend rather than being lost in constant background congestion.
+  default_capacity: 6
+  # larger decoupling banks at phase boundaries (body->paint, paint->final
+  # assembly), matching how real lines use banks to absorb rate mismatches
+  # between departments.
+  phase_boundary_capacity: 15
+
+stations:
+  defaults:
+    manual: false
+    sensor_tier: rich
+    station_type: generic
+    cycle_time_mean_s: 60.0
+    cycle_time_cv: 0.08
+    # tuned low (roughly 1 unplanned stop per station per 8h shift) so
+    # failures are occasional, isolated disruptions rather than a dominant
+    # source of line-wide noise that would drown out the injected S24 drift.
+    failure_rate_per_hour: 0.12
+    failure_duration_mean_s: 180
+    failure_duration_cv: 0.5
+    rework_prob: 0.0
+
+  # per-station overrides, merged on top of defaults.
+  overrides:
+    "5":
+      manual: true
+      station_type: manual_assembly
+      cycle_time_cv: 0.20
+
+    "24":
+      station_type: weld
+      # scripted drift scenario: tool wear at the S24 weld station pushes
+      # cycle time from 60.0s to 62.5s (+4.1%) starting 2h into the run,
+      # ramping linearly over 30 minutes then holding. This is the scenario
+      # the twin's forecast pipeline exists to catch before it ripples
+      # downstream into the paint booth.
+      drift:
+        enabled: true
+        start_time_s: 7200
+        ramp_duration_s: 1800
+        target_cycle_time_s: 62.5
+
+    "17":
+      station_type: paint_booth
+
+    "31":
+      manual: true
+      station_type: manual_assembly
+      rework_prob: 0.03
+
+    "9":
+      station_type: fastening
+
+    "38":
+      station_type: vision
+
+# stations with no continuous sensing: only a coarse manual checklist event
+# per cycle, no cycle-time or signal detail. 12/40 = 30%, matching the
+# brief's "meaningful minority on manual checks."
+sensor_poor_station_ids: [3, 7, 12, 16, 19, 22, 27, 31, 34, 37, 39, 40]
+
+scenario:
+  seed: 42
+  duration_hours: 8
