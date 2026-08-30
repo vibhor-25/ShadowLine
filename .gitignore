@@ -6,14 +6,28 @@ __pycache__/
 # One-off PDF rendering intermediate (docs/render_pdf.py deletes this itself, ignored as a safety net)
 docs/*.render.html
 
-# Round 1 archive: superseded deck iterations, team photos, raw videos. Not part of the
-# Round 2 prototype and not meant for a public repo. Kept locally for the team's own reference.
+# Round 1 archive & source material: superseded deck iterations, team photos, raw videos,
+# challenge problem statements, PPT templates. Not part of the Round 2 prototype and not
+# meant for a public repo. Kept locally for the team's own reference.
 Accenture_hackathon/
+Resource/
+Task.txt
+PROJECT_CONTEXT.md
 AIC_Talent-Brand_PPT-Template*.pptx
 Accenture Innovation Challenge - Round1*.pdf
 6a8bd90a9b7ff_*.pdf
-Task.txt
-PROJECT_CONTEXT.md
+
+# Binary / heavy artifacts that should never be pushed (decks, raw video, photos, archives)
+*.pptx
+*.mp4
+*.zip
+*.jpeg
+*.jpg
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
 
 # Large real-world datasets (e.g. Bosch Production Line Performance), if downloaded locally per the
 # roadmap: ship the download script, never the data itself, in a public repo.

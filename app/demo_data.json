@@ -16,112 +16,112 @@
       {
         "t_s": 3600,
         "t_minutes": 60.0,
-        "s17_starve_confidence": 0.993,
-        "s17_starve_eta_minutes": 9.3,
-        "s24_starve_confidence": 0.987,
-        "s24_starve_eta_minutes": 15.1,
-        "s25_starve_confidence": 0.983,
-        "s25_starve_eta_minutes": 16.3
+        "s17_starve_confidence": 0.073,
+        "s17_starve_eta_minutes": 11.3,
+        "s24_starve_confidence": 0.1,
+        "s24_starve_eta_minutes": 29.6,
+        "s25_starve_confidence": 0.107,
+        "s25_starve_eta_minutes": 31.0
       },
       {
         "t_s": 5400,
         "t_minutes": 90.0,
-        "s17_starve_confidence": 0.853,
-        "s17_starve_eta_minutes": 19.5,
-        "s24_starve_confidence": 0.967,
-        "s24_starve_eta_minutes": 14.5,
-        "s25_starve_confidence": 0.96,
-        "s25_starve_eta_minutes": 15.6
+        "s17_starve_confidence": 0.87,
+        "s17_starve_eta_minutes": 16.3,
+        "s24_starve_confidence": 0.7,
+        "s24_starve_eta_minutes": 22.1,
+        "s25_starve_confidence": 0.733,
+        "s25_starve_eta_minutes": 23.8
       },
       {
         "t_s": 6300,
         "t_minutes": 105.0,
-        "s17_starve_confidence": 0.553,
-        "s17_starve_eta_minutes": 32.4,
-        "s24_starve_confidence": 0.963,
-        "s24_starve_eta_minutes": 12.5,
-        "s25_starve_confidence": 0.96,
-        "s25_starve_eta_minutes": 13.6
+        "s17_starve_confidence": 0.003,
+        "s17_starve_eta_minutes": 44.6,
+        "s24_starve_confidence": 0.013,
+        "s24_starve_eta_minutes": 28.7,
+        "s25_starve_confidence": 0.017,
+        "s25_starve_eta_minutes": 43.3
       },
       {
         "t_s": 7200,
         "t_minutes": 120.0,
-        "s17_starve_confidence": 0.0,
+        "s17_starve_confidence": 1.0,
         "s17_starve_eta_minutes": null,
-        "s24_starve_confidence": 0.21,
-        "s24_starve_eta_minutes": 36.5,
-        "s25_starve_confidence": 0.193,
-        "s25_starve_eta_minutes": 35.5
+        "s24_starve_confidence": 1.0,
+        "s24_starve_eta_minutes": 7.2,
+        "s25_starve_confidence": 1.0,
+        "s25_starve_eta_minutes": 8.3
       },
       {
         "t_s": 7500,
         "t_minutes": 125.0,
-        "s17_starve_confidence": 0.003,
-        "s17_starve_eta_minutes": 56.3,
-        "s24_starve_confidence": 0.237,
-        "s24_starve_eta_minutes": 34.9,
-        "s25_starve_confidence": 0.15,
-        "s25_starve_eta_minutes": 32.2
+        "s17_starve_confidence": 1.0,
+        "s17_starve_eta_minutes": 5.3,
+        "s24_starve_confidence": 1.0,
+        "s24_starve_eta_minutes": 2.1,
+        "s25_starve_confidence": 1.0,
+        "s25_starve_eta_minutes": 3.1
       },
       {
         "t_s": 7800,
         "t_minutes": 130.0,
-        "s17_starve_confidence": 0.0,
-        "s17_starve_eta_minutes": null,
-        "s24_starve_confidence": 0.197,
-        "s24_starve_eta_minutes": 33.9,
-        "s25_starve_confidence": 0.18,
-        "s25_starve_eta_minutes": 33.0
+        "s17_starve_confidence": 1.0,
+        "s17_starve_eta_minutes": 5.1,
+        "s24_starve_confidence": 1.0,
+        "s24_starve_eta_minutes": 7.0,
+        "s25_starve_confidence": 1.0,
+        "s25_starve_eta_minutes": null
       },
       {
         "t_s": 8100,
         "t_minutes": 135.0,
-        "s17_starve_confidence": 0.0,
-        "s17_starve_eta_minutes": null,
-        "s24_starve_confidence": 0.117,
-        "s24_starve_eta_minutes": 35.8,
-        "s25_starve_confidence": 0.087,
-        "s25_starve_eta_minutes": 34.2
+        "s17_starve_confidence": 1.0,
+        "s17_starve_eta_minutes": 6.1,
+        "s24_starve_confidence": 1.0,
+        "s24_starve_eta_minutes": 8.1,
+        "s25_starve_confidence": 1.0,
+        "s25_starve_eta_minutes": 9.0
       },
       {
         "t_s": 8400,
         "t_minutes": 140.0,
-        "s17_starve_confidence": 0.0,
-        "s17_starve_eta_minutes": null,
-        "s24_starve_confidence": 0.09,
-        "s24_starve_eta_minutes": 41.3,
-        "s25_starve_confidence": 0.067,
-        "s25_starve_eta_minutes": 47.2
+        "s17_starve_confidence": 0.987,
+        "s17_starve_eta_minutes": 11.1,
+        "s24_starve_confidence": 1.0,
+        "s24_starve_eta_minutes": 7.4,
+        "s25_starve_confidence": 1.0,
+        "s25_starve_eta_minutes": 8.4
       },
       {
         "t_s": 8700,
         "t_minutes": 145.0,
-        "s17_starve_confidence": 0.003,
-        "s17_starve_eta_minutes": 41.1,
-        "s24_starve_confidence": 0.0,
-        "s24_starve_eta_minutes": null,
-        "s25_starve_confidence": 0.0,
-        "s25_starve_eta_minutes": null
+        "s17_starve_confidence": 0.99,
+        "s17_starve_eta_minutes": 11.0,
+        "s24_starve_confidence": 0.993,
+        "s24_starve_eta_minutes": 10.4,
+        "s25_starve_confidence": 0.98,
+        "s25_starve_eta_minutes": 11.3
       },
       {
         "t_s": 9000,
         "t_minutes": 150.0,
-        "s17_starve_confidence": 0.87,
-        "s17_starve_eta_minutes": 25.7,
-        "s24_starve_confidence": 0.37,
-        "s24_starve_eta_minutes": 46.0,
-        "s25_starve_confidence": 0.337,
-        "s25_starve_eta_minutes": 46.7
+        "s17_starve_confidence": 0.0,
+        "s17_starve_eta_minutes": null,
+        "s24_starve_confidence": 0.96,
+        "s24_starve_eta_minutes": 13.2,
+        "s25_starve_confidence": 0.953,
+        "s25_starve_eta_minutes": 14.3
       },
       {
         "t_s": 9900,
         "t_minutes": 165.0,
-        "s17_starve_confidence": 0.64,
-        "s17_starve_eta_minutes": 26.1,
-        "s24_starve_confidence": 0.277,
-        "s24_starve_eta_minutes": 43.4,
-        "s25_starve_confidence": 0.257,
-        "s25_starve_eta_minutes": 44.6
+        "s17_starve_confidence": 0.0,
+        "s17_starve_eta_minutes": null,
+        "s24_starve_confidence": 0.0,
+        "s24_starve_eta_minutes": null,
+        "s25_starve_confidence": 0.0,
+        "s25_starve_eta_minutes": null
       },
       {
         "t_s": 10800,
@@ -469,63 +469,43 @@
       "window_start_s": 7200.0,
       "window_end_s": 9000.0,
       "now_s": 9600.0,
-      "affected_count": 30,
-      "shipped_count": 19,
+      "affected_count": 23,
+      "shipped_count": 16,
       "in_plant": [
         {
           "unit_id": 99.0,
           "last_known_station_id": 39,
-          "last_seen_s": 9480.0
-        },
-        {
-          "unit_id": 100.0,
-          "last_known_station_id": 39,
-          "last_seen_s": 9540.0
-        },
-        {
-          "unit_id": 101.0,
-          "last_known_station_id": 39,
           "last_seen_s": 9600.0
         },
         {
-          "unit_id": 102.0,
+          "unit_id": 100.0,
           "last_known_station_id": 38,
-          "last_seen_s": 9581.022430271702
+          "last_seen_s": 9549.630980530845
         },
         {
-          "unit_id": 103.0,
-          "last_known_station_id": 38,
-          "last_seen_s": 9581.022430271702
-        },
-        {
-          "unit_id": 104.0,
+          "unit_id": 101.0,
           "last_known_station_id": 37,
           "last_seen_s": 9600.0
         },
         {
-          "unit_id": 105.0,
+          "unit_id": 102.0,
           "last_known_station_id": 36,
-          "last_seen_s": 9564.689323347064
+          "last_seen_s": 9556.358117099251
         },
         {
-          "unit_id": 106.0,
+          "unit_id": 103.0,
           "last_known_station_id": 35,
-          "last_seen_s": 9553.39810185398
+          "last_seen_s": 9555.536015122916
         },
         {
-          "unit_id": 107.0,
+          "unit_id": 104.0,
           "last_known_station_id": 34,
           "last_seen_s": 9600.0
         },
         {
-          "unit_id": 108.0,
-          "last_known_station_id": 32,
-          "last_seen_s": 9561.150657559663
-        },
-        {
-          "unit_id": 109.0,
-          "last_known_station_id": 32,
-          "last_seen_s": 9561.150657559663
+          "unit_id": 105.0,
+          "last_known_station_id": 33,
+          "last_seen_s": 9558.751734082934
         }
       ]
     }
@@ -539,173 +519,173 @@
       },
       {
         "station_id": 2,
-        "alert_count": 2
+        "alert_count": 0
       },
       {
         "station_id": 3,
-        "alert_count": 2
+        "alert_count": 0
       },
       {
         "station_id": 4,
-        "alert_count": 1
+        "alert_count": 0
       },
       {
         "station_id": 5,
-        "alert_count": 3
+        "alert_count": 0
       },
       {
         "station_id": 6,
-        "alert_count": 4
+        "alert_count": 0
       },
       {
         "station_id": 7,
-        "alert_count": 4
+        "alert_count": 3
       },
       {
         "station_id": 8,
-        "alert_count": 5
+        "alert_count": 2
       },
       {
         "station_id": 9,
-        "alert_count": 7
-      },
-      {
-        "station_id": 10,
-        "alert_count": 9
-      },
-      {
-        "station_id": 11,
         "alert_count": 5
       },
       {
+        "station_id": 10,
+        "alert_count": 5
+      },
+      {
+        "station_id": 11,
+        "alert_count": 8
+      },
+      {
         "station_id": 12,
-        "alert_count": 9
+        "alert_count": 7
       },
       {
         "station_id": 13,
-        "alert_count": 9
+        "alert_count": 11
       },
       {
         "station_id": 14,
-        "alert_count": 9
+        "alert_count": 3
       },
       {
         "station_id": 15,
-        "alert_count": 9
+        "alert_count": 7
       },
       {
         "station_id": 16,
-        "alert_count": 11
+        "alert_count": 1
       },
       {
         "station_id": 17,
-        "alert_count": 11
+        "alert_count": 7
       },
       {
         "station_id": 18,
-        "alert_count": 12
+        "alert_count": 8
       },
       {
         "station_id": 19,
-        "alert_count": 9
+        "alert_count": 6
       },
       {
         "station_id": 20,
-        "alert_count": 13
+        "alert_count": 12
       },
       {
         "station_id": 21,
-        "alert_count": 12
+        "alert_count": 13
       },
       {
         "station_id": 22,
-        "alert_count": 11
+        "alert_count": 8
       },
       {
         "station_id": 23,
-        "alert_count": 12
+        "alert_count": 13
       },
       {
         "station_id": 24,
-        "alert_count": 11
+        "alert_count": 13
       },
       {
         "station_id": 25,
-        "alert_count": 11
+        "alert_count": 13
       },
       {
         "station_id": 26,
-        "alert_count": 10
+        "alert_count": 13
       },
       {
         "station_id": 27,
-        "alert_count": 8
-      },
-      {
-        "station_id": 28,
-        "alert_count": 10
-      },
-      {
-        "station_id": 29,
-        "alert_count": 10
-      },
-      {
-        "station_id": 30,
-        "alert_count": 12
-      },
-      {
-        "station_id": 31,
-        "alert_count": 10
-      },
-      {
-        "station_id": 32,
-        "alert_count": 13
-      },
-      {
-        "station_id": 33,
         "alert_count": 11
       },
       {
-        "station_id": 34,
-        "alert_count": 10
-      },
-      {
-        "station_id": 35,
+        "station_id": 28,
         "alert_count": 13
       },
       {
-        "station_id": 36,
-        "alert_count": 18
+        "station_id": 29,
+        "alert_count": 14
       },
       {
-        "station_id": 37,
-        "alert_count": 8
+        "station_id": 30,
+        "alert_count": 14
       },
       {
-        "station_id": 38,
-        "alert_count": 19
+        "station_id": 31,
+        "alert_count": 12
       },
       {
-        "station_id": 39,
+        "station_id": 32,
         "alert_count": 15
       },
       {
+        "station_id": 33,
+        "alert_count": 15
+      },
+      {
+        "station_id": 34,
+        "alert_count": 11
+      },
+      {
+        "station_id": 35,
+        "alert_count": 15
+      },
+      {
+        "station_id": 36,
+        "alert_count": 14
+      },
+      {
+        "station_id": 37,
+        "alert_count": 12
+      },
+      {
+        "station_id": 38,
+        "alert_count": 13
+      },
+      {
+        "station_id": 39,
+        "alert_count": 12
+      },
+      {
         "station_id": 40,
-        "alert_count": 18
+        "alert_count": 13
       }
     ],
     "alerts_by_phase": [
       {
         "phase": "body",
-        "alert_count": 89
+        "alert_count": 52
       },
       {
         "phase": "final_assembly",
-        "alert_count": 175
+        "alert_count": 184
       },
       {
         "phase": "paint",
-        "alert_count": 112
+        "alert_count": 106
       }
     ],
     "total_timepoints_backtested": 26,
@@ -715,27 +695,27 @@
     "validation_metrics": {
       "alert_threshold": 0.5,
       "n_forecasts": 2080,
-      "true_positives": 161,
-      "false_positives": 215,
-      "false_negatives": 148,
-      "true_negatives": 1556,
-      "precision": 0.42819148936170215,
-      "recall": 0.5210355987055016,
-      "false_alarm_rate": 0.12140033879164314,
-      "false_alarms_per_simulated_hour": 34.4,
-      "median_lead_time_minutes_true_positives": 18.826324736101306,
-      "mean_lead_time_minutes_true_positives": 21.541440469697584,
-      "eta_mae_minutes_true_positives": 14.213649893308444,
-      "brier_score": 0.14127693509615383
+      "true_positives": 129,
+      "false_positives": 213,
+      "false_negatives": 155,
+      "true_negatives": 1583,
+      "precision": 0.37719298245614036,
+      "recall": 0.45422535211267606,
+      "false_alarm_rate": 0.11859688195991092,
+      "false_alarms_per_simulated_hour": 34.08,
+      "median_lead_time_minutes_true_positives": 22.854861393871825,
+      "mean_lead_time_minutes_true_positives": 23.584375066839925,
+      "eta_mae_minutes_true_positives": 15.029168811537344,
+      "brier_score": 0.14401224759615386
     },
     "roi_assumptions": {
       "downtime_cost_inr_per_minute": 2100000,
       "downtime_cost_source": "ATS/Nielsen survey of 101 manufacturing execs, industry-wide average (see docs, caveats stated)",
-      "median_lead_time_minutes": 18.8,
+      "median_lead_time_minutes": 22.9,
       "assumed_minutes_of_downtime_avoided_per_caught_event": 10,
-      "true_positives_in_backtest": 161
+      "true_positives_in_backtest": 129
     },
-    "illustrative_avoided_downtime_value_inr": 3381000000,
+    "illustrative_avoided_downtime_value_inr": 2709000000,
     "illustrative_avoided_downtime_value_note": "Backtest true positives x assumed minutes of downtime pre-empted per caught event x industry-surveyed downtime cost. An illustrative order-of-magnitude figure from one 8-hour synthetic run, not a validated savings claim."
   }
 }

@@ -1,16 +1,16 @@
 {
   "alert_threshold": 0.5,
   "n_forecasts": 2080,
-  "true_positives": 161,
-  "false_positives": 215,
-  "false_negatives": 148,
-  "true_negatives": 1556,
-  "precision": 0.42819148936170215,
-  "recall": 0.5210355987055016,
-  "false_alarm_rate": 0.12140033879164314,
-  "false_alarms_per_simulated_hour": 34.4,
-  "median_lead_time_minutes_true_positives": 18.826324736101306,
-  "mean_lead_time_minutes_true_positives": 21.541440469697584,
-  "eta_mae_minutes_true_positives": 14.213649893308444,
-  "brier_score": 0.14127693509615383
+  "true_positives": 129,
+  "false_positives": 213,
+  "false_negatives": 155,
+  "true_negatives": 1583,
+  "precision": 0.37719298245614036,
+  "recall": 0.45422535211267606,
+  "false_alarm_rate": 0.11859688195991092,
+  "false_alarms_per_simulated_hour": 34.08,
+  "median_lead_time_minutes_true_positives": 22.854861393871825,
+  "mean_lead_time_minutes_true_positives": 23.584375066839925,
+  "eta_mae_minutes_true_positives": 15.029168811537344,
+  "brier_score": 0.14401224759615386
 }

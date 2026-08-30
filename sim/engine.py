@@ -1,4 +1,4 @@
-"""Generic discrete-event mechanics for a serial line with finite buffers.
+`--"""Generic discrete-event mechanics for a serial line with finite buffers.
 
 This module knows nothing about "true" vs "estimated" parameters: it is
 parametrized entirely by SamplerSet callables. sim/line.py calls it with
